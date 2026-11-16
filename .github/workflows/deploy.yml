@@ -1,0 +1,16 @@
+name: Deploy
+
+# TODO (week 4): build images, push to GHCR or ECR, SSH into EC2 and run
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Secrets you'll need: EC2_HOST, EC2_USER, EC2_SSH_KEY (and registry credentials).
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: 'echo "TODO: implement deploy"'

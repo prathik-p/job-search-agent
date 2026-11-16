@@ -1,0 +1,32 @@
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# node / next
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# your personal profile stays local
+data/profile/*
+!data/profile/README.md
+!data/profile/sample/
+
+# misc
+.DS_Store
+*.log
+infra/certbot/
+backups/
+
+# private planning notes
+Job-Search Agent — Build Plan.pdf

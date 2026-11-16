@@ -1,0 +1,41 @@
+# Production overrides. Use with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# TODO (week 4): fill in domains in infra/nginx/nginx.conf and set up certbot.
+
+services:
+  postgres:
+    ports: !reset []
+
+  agent:
+    build:
+      target: prod
+    volumes: !reset
+      - ./data:/data:ro
+    ports: !reset []
+
+  web:
+    build:
+      target: prod
+    volumes: !reset []
+    ports: !reset []
+
+  n8n:
+    ports: !reset []
+    environment:
+      N8N_PROTOCOL: https
+      N8N_SECURE_COOKIE: "true"
+
+  nginx:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+      - agent
+      - n8n
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/certbot/conf:/etc/letsencrypt:ro
+      - ./infra/certbot/www:/var/www/certbot:ro

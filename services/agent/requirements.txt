@@ -1,0 +1,29 @@
+# Unpinned on purpose: install once, then pin from `pip freeze`.
+
+# API
+fastapi
+uvicorn[standard]
+sse-starlette
+pydantic-settings
+httpx
+
+# Database
+sqlalchemy
+alembic
+psycopg[binary]
+pgvector
+
+# Agent
+langgraph
+langgraph-checkpoint-postgres
+langchain-core
+
+# RAG
+llama-index-core
+llama-index-vector-stores-postgres
+
+# Observability
+langfuse
+
+# TODO: add your model provider packages, e.g. a langchain-<provider> chat model,
+# llama-index-embeddings-<provider>, and a reranker package.
