@@ -30,3 +30,6 @@ backups/
 
 # private planning notes
 Job-Search Agent — Build Plan.pdf
+planner/
+
+*.sh text eol=lf

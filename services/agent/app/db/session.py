@@ -1,7 +1,19 @@
-"""Database engine and sessions.
+"""Database engine and sessions."""
 
-TODO:
-- engine from get_settings().database_url
-- SessionLocal factory
-- async or sync? Decide once, and record it in docs/decisions/
-"""
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+from app.config import get_settings
+
+settings = get_settings()
+
+engine = create_engine(
+    settings.database_url,
+    pool_pre_ping = True
+)
+
+SessionLocal = sessionmaker(
+    bind = engine,
+    autoflush = False, 
+    expire_on_commit = False,
+)
