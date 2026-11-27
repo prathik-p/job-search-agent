@@ -25,5 +25,10 @@ llama-index-vector-stores-postgres
 # Observability
 langfuse
 
-# TODO: add your model provider packages, e.g. a langchain-<provider> chat model,
-# llama-index-embeddings-<provider>, and a reranker package.
+# Models (OpenAI)
+openai
+llama-index-embeddings-openai
+langchain-openai
+
+# JD intake (step 5)
+trafilatura
